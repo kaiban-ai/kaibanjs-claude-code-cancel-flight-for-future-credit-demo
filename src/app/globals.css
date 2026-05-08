@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+@theme {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.kaiban-panel #kaibanjs {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.kaiban-panel #kaibanjs [role="tabpanel"] {
+  height: 100%;
+}
+
+.kaiban-panel #kaibanjs [class*="kb-w-\\[calc\\(100\\%-55px\\)"] {
+  width: calc(100% - 55px) !important;
+  height: calc(100% - 55px) !important;
+}
+
+.kaiban-panel #kaibanjs [class*="kb-h-\\[455px\\]"],
+.kaiban-panel #kaibanjs [class*="lg:kb-h-\\[555px\\]"],
+.kaiban-panel #kaibanjs [class*="xl:kb-h-\\[655px\\]"],
+.kaiban-panel #kaibanjs [class*="2xl:kb-h-\\[755px\\]"] {
+  height: calc(100% - 55px) !important;
+}
+
+.kaiban-panel #kaibanjs [class*="sm:kb-w-\\[590px\\]"],
+.kaiban-panel #kaibanjs [class*="md:kb-w-\\[723px\\]"],
+.kaiban-panel #kaibanjs [class*="lg:kb-w-\\[979px\\]"],
+.kaiban-panel #kaibanjs [class*="xl:kb-w-\\[1235px\\]"],
+.kaiban-panel #kaibanjs [class*="2xl:kb-w-\\[1493px\\]"] {
+  width: calc(100% - 55px) !important;
+}
+
+/* Custom scrollbar for log panel */
+.overflow-y-auto {
+  scrollbar-width: thin;
+  scrollbar-color: #e2e8f0 transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar {
+  width: 4px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background-color: #e2e8f0;
+  border-radius: 2px;
 }
